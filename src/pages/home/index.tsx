@@ -36,7 +36,7 @@ export default function Home() {
           name="description"
           content="Free online suite of 119+ tools for images, videos, PDFs, text, and data conversion. 100% private and processed directly in your browser."
         />
-        <link rel="canonical" href="https://freeeditingtools.com/" />
+        <link rel="canonical" href="https://www.freeeditingtools.com/" />
         <meta
           property="og:title"
           content="FreeEditingTools — 119+ Free Browser Tools"
@@ -45,7 +45,7 @@ export default function Home() {
           property="og:description"
           content="Free online suite of 119+ tools for images, videos, PDFs, text, and data conversion. 100% private and client-side."
         />
-        <meta property="og:url" content="https://freeeditingtools.com/" />
+        <meta property="og:url" content="https://www.freeeditingtools.com/" />
       </Helmet>
 
       {/* ══════════════════════════════════════════════════

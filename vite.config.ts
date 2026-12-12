@@ -6,6 +6,15 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 // https://vitejs.dev/config https://vitest.dev/config
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3002',
+        changeOrigin: true
+      }
+    }
+  },
   define: {
     __APP_BUILD_VERSION__: JSON.stringify(
       process.env.VERCEL_GIT_COMMIT_SHA || Date.now().toString()
@@ -13,7 +22,13 @@ export default defineConfig({
     'process.env': {}
   },
   optimizeDeps: {
-    exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util']
+    exclude: [
+      '@ffmpeg/ffmpeg',
+      '@ffmpeg/util',
+      'heic-to',
+      'heic2any',
+      'onnxruntime-web'
+    ]
   },
   test: {
     globals: true,

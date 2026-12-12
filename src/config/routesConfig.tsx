@@ -11,6 +11,14 @@ const NotFound = lazy(() => import('../pages/not-found'));
 const Blog = lazy(() => import('../pages/blog'));
 const BlogArticle = lazy(() => import('../pages/blog/Article'));
 
+// Admin Studio Routes (Isolated)
+const AdminLogin = lazy(() => import('../pages/admin/Login'));
+const AdminBlogList = lazy(() => import('../pages/admin/AdminBlogList'));
+const AdminBlogEditor = lazy(() => import('../pages/admin/AdminBlogEditor'));
+const AdminAIAutomation = lazy(
+  () => import('../pages/admin/AdminAIAutomation')
+);
+
 const routes: RouteObject[] = [
   {
     path: '/',
@@ -43,6 +51,30 @@ const routes: RouteObject[] = [
   {
     path: '/blog/:slug',
     element: <BlogArticle />
+  },
+  {
+    path: '/admin',
+    element: <AdminBlogList />
+  },
+  {
+    path: '/admin/login',
+    element: <AdminLogin />
+  },
+  {
+    path: '/admin/blogs',
+    element: <AdminBlogList />
+  },
+  {
+    path: '/admin/blogs/new',
+    element: <AdminBlogEditor />
+  },
+  {
+    path: '/admin/blogs/:id',
+    element: <AdminBlogEditor />
+  },
+  {
+    path: '/admin/ai',
+    element: <AdminAIAutomation />
   },
   {
     path: '*',
